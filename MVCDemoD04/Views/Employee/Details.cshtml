@@ -1,0 +1,22 @@
+﻿@model Employee
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Employees Details</h1>
+</div>
+
+<br />
+<hr />
+<br />
+
+<div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Html.DisplayNameFor(e=>e.Name): @Model.Name</h5>
+        <h6 class="card-subtitle mb-2 text-muted">@Html.DisplayNameFor(e => e.Id): @Model.Id</h6>
+        <h6 class="card-subtitle mb-2 text-muted">@Html.DisplayNameFor(e => e.Age): @Model.Age</h6>
+        <h6 class="card-subtitle mb-2 text-muted">@Html.DisplayNameFor(e => e.Salary): @Model.Salary</h6>
+        <h6 class="card-subtitle mb-2 text-muted">@Html.DisplayNameFor(e => e.Address): @Model.Address</h6>
+        <h6 class="card-subtitle mb-2 text-muted">@Html.DisplayNameFor(e => e.Email): @Model.Email</h6>
+        <h6 class="card-subtitle mb-2 text-muted">@Html.DisplayNameFor(e => e.Department): @Model.Department.DeptName</h6>
+        <a asp-controller="Employee" asp-action="Index" class="btn btn-primary mt-3">Back</a>
+    </div>
+</div>

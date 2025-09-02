@@ -1,0 +1,87 @@
+﻿@model Employee
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Create Employee</h1>
+</div>
+
+<br />
+<hr />
+<br />
+
+@* Old *@
+@* <form action="~/Employee/Create" method="post">
+
+    <div class="form-group mt-5">
+        <label for="Name" class="form-label">Name</label>
+        <input type="text" name="Name" id="Name" class="form-control" />
+    </div>
+
+</form> *@
+
+
+@* New *@
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form asp-action="Create">
+
+    <div class="form-group mt-5">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-5">
+        <label asp-for="Age" class="form-label"></label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-5">
+        <label asp-for="Salary" class="form-label"></label>
+        <input asp-for="Salary" class="form-control" />
+        <span asp-validation-for="Salary" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-5">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-5">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-5">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+
+    <div class="form-group mt-5">
+        <label asp-for="ConfirmPassword" class="form-label"></label>
+        <input asp-for="ConfirmPassword" class="form-control" />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-5">
+        <label asp-for="DeptId" class="form-label"></label>
+        <select asp-items="ViewBag.Departments" asp-for="DeptId" class="form-control">
+            <option value=""> -- Select Department -- </option>
+        </select>
+        <span asp-validation-for="DeptId" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 mt-5">
+        <input type="submit" value="Add" class="btn btn-success" />
+        <a asp-controller="Employee" asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+
+</form>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js"></script>
+}
